@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  
+  body {
+    @apply bg-zinc-950 text-zinc-100 font-sans antialiased;
+    background-image: 
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(162, 47, 216, 0.15), transparent),
+      radial-gradient(ellipse 50% 30% at 80% 80%, rgba(249, 115, 22, 0.05), transparent);
+    background-attachment: fixed;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-zinc-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-zinc-600 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-brand-600; }
+
+  ::selection { @apply bg-brand-700 text-white; }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-brand-600 hover:bg-brand-500 text-white font-medium px-5 py-2.5 rounded-xl transition-all duration-200 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-secondary {
+    @apply bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 hover:border-zinc-600 text-zinc-100 font-medium px-5 py-2.5 rounded-xl transition-all duration-200 active:scale-95;
+  }
+  
+  .btn-ghost {
+    @apply hover:bg-zinc-800 text-zinc-400 hover:text-zinc-100 font-medium px-4 py-2 rounded-lg transition-all duration-200;
+  }
+
+  .card {
+    @apply bg-zinc-900 border border-zinc-800 rounded-2xl overflow-hidden;
+  }
+
+  .input {
+    @apply w-full bg-zinc-800/60 border border-zinc-700 focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 rounded-xl px-4 py-3 text-zinc-100 placeholder-zinc-500 outline-none transition-all duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 text-xs font-medium px-2.5 py-1 rounded-full;
+  }
+  
+  .tag-brand { @apply badge bg-brand-900/60 text-brand-300 border border-brand-800; }
+  .tag-success { @apply badge bg-emerald-900/60 text-emerald-300 border border-emerald-800; }
+  .tag-warning { @apply badge bg-amber-900/60 text-amber-300 border border-amber-800; }
+  .tag-danger { @apply badge bg-red-900/60 text-red-300 border border-red-800; }
+  .tag-info { @apply badge bg-sky-900/60 text-sky-300 border border-sky-800; }
+  .tag-muted { @apply badge bg-zinc-800 text-zinc-400 border border-zinc-700; }
+
+  .glass {
+    @apply bg-zinc-900/80 backdrop-blur-xl border border-zinc-800/80;
+  }
+
+  .section-title {
+    @apply font-display text-2xl md:text-3xl font-bold text-white;
+  }
+
+  .price-tag {
+    @apply font-display font-bold text-white;
+  }
+  
+  .price-old {
+    @apply text-zinc-500 line-through text-sm;
+  }
+}
